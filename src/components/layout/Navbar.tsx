@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { cn } from '@/utils/cn';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
+import { contact } from '@/config';
 
 interface NavbarProps {
   heroRef: React.RefObject<HTMLElement>;
@@ -94,6 +95,17 @@ export const Navbar: React.FC<NavbarProps> = ({ heroRef, projectsRef, stackRef, 
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
+        {/* CV Download Button (Desktop) */}
+        <a
+          href={contact.cvUrl}
+          download="Juanmanuel_Ciardi_CV.pdf"
+          className="hidden md:flex items-center gap-2 px-4 py-2 border border-accent text-accent rounded-full hover:bg-accent/10 transition-colors font-mono text-sm"
+          aria-label="Descargar CV"
+        >
+          <Download size={16} />
+          <span>CV</span>
+        </a>
+
         {/* Mobile Menu */}
         <div 
           className={cn(
@@ -117,6 +129,15 @@ export const Navbar: React.FC<NavbarProps> = ({ heroRef, projectsRef, stackRef, 
                 {item.name}
               </button>
             ))}
+            <a
+              href={contact.cvUrl}
+              download="Juanmanuel_Ciardi_CV.pdf"
+              className="w-full text-left flex items-center gap-2 px-4 py-2 border border-accent text-accent rounded-full hover:bg-accent/10 transition-colors font-mono text-sm"
+              aria-label="Descargar CV"
+            >
+              <Download size={16} />
+              <span>CV</span>
+            </a>
           </div>
         </div>
       </div>

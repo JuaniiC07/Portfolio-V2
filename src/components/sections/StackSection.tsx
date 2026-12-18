@@ -66,8 +66,14 @@ export const StackSection: React.FC = () => {
                     transition={{ duration: 0.4, delay: catIndex * 0.1 + itemIndex * 0.05 }}
                     className="group flex items-center gap-3 p-4 bg-surface border border-border rounded-lg hover:border-accent/50 transition-all"
                   >
-                    <div className="w-10 h-10 flex items-center justify-center">
-                      <div className="w-5 h-5 rounded bg-accent/20" />
+                    <div 
+                      className="w-10 h-10 flex items-center justify-center rounded-lg"
+                      style={{ backgroundColor: `${item.color}20` }}
+                    >
+                      <item.icon 
+                        className="w-5 h-5" 
+                        style={{ color: item.color }}
+                      />
                     </div>
                     <span className="text-text font-medium group-hover:text-accent transition-colors">
                       {item.name}
