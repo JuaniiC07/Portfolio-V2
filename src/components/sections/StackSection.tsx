@@ -1,6 +1,6 @@
 import React from 'react';
 import { stack } from '@/config';
-import { Code, Database, Globe, Layers, GitBranch } from 'lucide-react';
+import { Code, Database, Globe, GitBranch } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const getCategoryIcon = (title: string) => {

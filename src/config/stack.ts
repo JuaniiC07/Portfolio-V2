@@ -1,4 +1,4 @@
-import { SiJavascript, SiTypescript, SiMysql, SiNpm, SiGit, SiGithub, SiReact, SiAngular, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiThreedotjs, SiGatsby, SiFramer } from 'react-icons/si';
+import { SiJavascript, SiTypescript, SiMysql, SiNpm, SiGit, SiGithub, SiReact, SiAngular, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiGatsby } from 'react-icons/si';
 
 export const stack = {
   categories: [
