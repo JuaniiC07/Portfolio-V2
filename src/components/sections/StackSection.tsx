@@ -8,7 +8,6 @@ const getCategoryIcon = (title: string) => {
     'Lenguajes': Code,
     'Frontend': Globe,
     'Backend & Herramientas': Database,
-    '3D & Animación': Layers,
     'Control de versiones': GitBranch,
   };
   return iconMap[title] || Code;

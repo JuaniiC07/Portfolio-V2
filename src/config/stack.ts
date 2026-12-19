@@ -32,15 +32,6 @@ export const stack = {
       ],
     },
     {
-      title: '3D & Animación',
-      items: [
-        { name: 'React Three Fiber', icon: SiThreedotjs, color: '#000000' },
-        { name: 'Three.js', icon: SiThreedotjs, color: '#000000' },
-        { name: 'GSAP', icon: SiGatsby, color: '#18BE2B' },
-        { name: 'Framer Motion', icon: SiFramer, color: '#000000' },
-      ],
-    },
-    {
       title: 'Control de versiones',
       items: [
         { name: 'Git', icon: SiGit, color: '#F05139' },

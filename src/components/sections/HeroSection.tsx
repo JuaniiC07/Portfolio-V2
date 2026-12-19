@@ -4,6 +4,13 @@ import { motion } from 'framer-motion';
 import { HeroBackground3D } from '@/components/three';
 
 export const HeroSection: React.FC = () => {
+  const scrollToProjects = () => {
+    const element = document.querySelector('#projects');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 md:px-8 max-w-6xl min-h-[80vh] grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10">
       {/* Columna Izquierda: Información */}
@@ -23,9 +30,10 @@ export const HeroSection: React.FC = () => {
           {personal.bio}
         </p>
         <motion.button 
+          onClick={scrollToProjects}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="px-8 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-background transition-colors duration-300 font-mono"
+          className="px-8 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-background transition-colors duration-300 font-mono cursor-pointer"
         >
           Ver Proyectos
         </motion.button>

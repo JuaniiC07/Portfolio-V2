@@ -31,66 +31,66 @@ export const ProjectsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="group bg-surface border border-border rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+            className="group bg-surface border border-border rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between"
           >
-            {/* Project Image - Placeholder since we don't have actual screenshots */}
-            <div className="aspect-video bg-gradient-to-br from-surface to-background flex items-center justify-center">
-              <div className="text-center p-6">
-                <h3 className="font-display text-2xl font-bold text-text mb-2">
+            <div>
+              {/* Project Image */}
+              <div className="relative aspect-video w-full overflow-hidden bg-background/50 border-b border-border">
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="p-6">
+                <h3 className="font-display text-xl font-bold text-text-strong mb-2 group-hover:text-accent transition-colors">
                   {project.name}
                 </h3>
-                <p className="text-text-muted text-sm mt-2">
-                  {project.tech.join(', ')}
+                
+                <p className="text-text-muted text-sm mb-4 line-clamp-3">
+                  {project.description}
                 </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-1 text-xs font-mono bg-border/60 text-text-muted rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="p-6">
-              <h3 className="font-display text-xl font-bold text-text-strong mb-2">
-                {project.name}
-              </h3>
-              
-              <p className="text-text-muted text-sm mb-4 line-clamp-3">
-                {project.description}
-              </p>
-
-              {/* Tech Stack */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-1 text-xs font-medium bg-border text-text-muted rounded"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {/* Links */}
-              <div className="flex gap-3">
-                {project.repo && (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 bg-border rounded-full text-text-muted hover:text-accent transition-colors"
-                    aria-label={`Ver código fuente de ${project.name}`}
-                  >
-                    <Github size={18} />
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 bg-border rounded-full text-text-muted hover:text-accent transition-colors"
-                    aria-label={`Ver demo de ${project.name}`}
-                  >
-                    <ExternalLink size={18} />
-                  </a>
-                )}
-              </div>
+            {/* Links */}
+            <div className="px-6 pb-6 pt-0 flex gap-3">
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 bg-border/60 rounded-full text-text-muted hover:text-accent hover:bg-accent/10 transition-all"
+                  aria-label={`Ver código fuente de ${project.name}`}
+                >
+                  <Github size={18} />
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 bg-border/60 rounded-full text-text-muted hover:text-accent hover:bg-accent/10 transition-all"
+                  aria-label={`Ver demo de ${project.name}`}
+                >
+                  <ExternalLink size={18} />
+                </a>
+              )}
             </div>
           </motion.div>
         ))}
